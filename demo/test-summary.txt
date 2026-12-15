@@ -1,0 +1,21 @@
+# TeamSeal Local Test Summary
+capturedAtUtc: 2026-12-15T17:01:16Z
+
+## 1. Rust Contract (cargo test --locked)
+running 8 tests
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+## 2. SDK Client (npm test -w @teamseal/sdk-client)
+# tests 26
+# pass 26
+# fail 0
+
+## 3. Web Unit (cd web && npm test)
+# tests 12
+# pass 12
+# fail 0
+
+## 4. Web Browser Playwright (cd web && npm run test:browser)
+  16 passed (13.4s)

@@ -1,0 +1,12 @@
+# TeamSeal Live Testnet Verification Receipt (Redacted DID)
+capturedAtUtc: 2026-12-15T17:00:05.813Z
+environment: testnet
+tenantDid: did:t3n:dc43...93f0
+tenantStatus: active
+registeredContract: z:dc43...93f0:teamseal
+contractVersion: 0.1.0
+numericContractId: 1303
+privateMapAcl: visibility=private, readers=only[1303], writers=only[1303]
+liveSealProfile(fictionalQaInput): {"sealed":true}
+balanceAvailableBaseUnits: 18169320047
+note: Live QA verification on Terminal 3 testnet with fictional profile; not production adoption or billing proof.
