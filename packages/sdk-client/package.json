@@ -1,0 +1,8 @@
+{
+  "name": "@teamseal/sdk-client", "version": "0.1.0", "private": true, "type": "module",
+  "engines": {"node": ">=22"},
+  "bin": {"teamseal": "dist/src/cli.js"},
+  "scripts": {"build": "tsc", "test": "npm run build && node --test dist/test/*.test.js"},
+  "dependencies": {"@terminal3/t3n-sdk": "5.47.1"},
+  "devDependencies": {"@types/node": "^22", "typescript": "~5.9.3"}
+}

@@ -1,0 +1,19 @@
+package z:teamseal@0.1.0;
+
+world teamseal {
+    import host:tenant/tenant-context@2.0.0;
+    import host:interfaces/kv-store@2.4.0;
+    export contracts;
+}
+
+interface contracts {
+    record generic-input {
+        input: option<list<u8>>,
+        user-profile: option<list<u8>>,
+        context: option<list<u8>>,
+    }
+
+    seal-profile: func(req: generic-input) -> result<list<u8>, string>;
+    check-match: func(req: generic-input) -> result<list<u8>, string>;
+    mutual-reveal: func(req: generic-input) -> result<list<u8>, string>;
+}

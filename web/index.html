@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TeamSeal workbench, public traction, and teammate cards for the Terminal 3 grant.">
+  <meta name="referrer" content="no-referrer">
+  <title>TeamSeal · Terminal 3 workbench</title>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="wordmark" href="./"><span aria-hidden="true">◈</span> TeamSeal</a>
+    <nav id="nav" aria-label="Workbench"><a href="#traction">Traction</a><a href="#workbench">Workbench</a><a href="#card-studio">Share card</a></nav>
+  </header>
+  <main id="workbench-page" class="wrap">
+    <section id="traction" aria-labelledby="traction-title">
+      <p class="eyebrow">01 / OPEN METRICS · TERMINAL 3</p>
+      <h1 id="traction-title">Public Traction Dashboard</h1>
+      <p class="lede">Live activity and local QA are reported separately. Neither view publishes DIDs or their fingerprints.</p>
+      <div class="metrics">
+        <section class="metrics-row" aria-labelledby="live-state" aria-describedby="live-note">
+          <div class="source"><h2 id="live-state" class="badge" aria-live="polite">Live unavailable</h2><p id="live-note">No live snapshot endpoint configured.</p><p class="stamp">Snapshot UTC <time id="live-time">—</time></p><div class="actions"><button id="refresh-live" type="button" class="secondary" hidden>Refresh live</button><button id="export-live" type="button" class="secondary" disabled>Export live JSON</button></div></div>
+          <dl><div><dt>Hashed unique DIDs</dt><dd id="live-dids">—</dd></div><div><dt>Total match checks</dt><dd id="live-checks">—</dd></div><div><dt>Credits consumed</dt><dd id="live-credits">—</dd><small id="credit-coverage"></small></div></dl>
+        </section>
+        <section class="metrics-row" aria-labelledby="qa-label">
+          <div class="source"><h2 id="qa-label" class="badge qa">QA / demo</h2><p>This tab only. Not grant traction.</p><p class="stamp">Snapshot UTC <time id="qa-time">—</time></p><button id="export-qa" type="button" class="secondary" disabled>Export QA JSON</button></div>
+          <dl><div><dt>Hashed unique DIDs</dt><dd id="qa-dids">0</dd></div><div><dt>Total match checks</dt><dd id="qa-checks">0</dd></div><div><dt>Credits consumed</dt><dd id="qa-credits">0</dd><small>Demo credits</small></div></dl>
+        </section>
+      </div>
+      <p class="feedback">Jury proof exports contain only aggregate counts and UTC timestamps. Live exports reflect the configured source and are not signed attestations.</p>
+    </section>
+    <section id="workbench" aria-labelledby="workbench-title">
+      <p class="eyebrow">02 / QA WORKBENCH</p>
+      <h2 id="workbench-title">Seal a profile. Run a check.</h2>
+      <p class="lede">Use synthetic DIDs only. This flow does not resolve a DID, submit a transaction or charge real credits.</p>
+      <noscript><p>The QA workbench requires JavaScript. Its forms are inactive.</p></noscript>
+      <div class="desk">
+        <form id="seal-form" class="pane" inert>
+          <h3>Seal Profile</h3>
+          <label for="did">Your QA DID</label>
+          <input id="did" placeholder="did:example:builder" required maxlength="92" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button type="submit">Seal QA profile</button>
+          <p id="seal-feedback" class="feedback" role="status"></p>
+        </form>
+        <div class="pane">
+          <h3>Mandate &amp; Revoke</h3>
+          <p>QA enforcement in this tab only. First seal enables an example grant.</p>
+          <dl id="mandate-scope" class="scope"><div><dt>Only function</dt><dd id="mandate-functions">check-match</dd></div><div><dt>Profile paths</dt><dd id="mandate-paths">0</dd></div><div><dt>Egress hosts</dt><dd id="mandate-egress">0</dd></div></dl>
+          <p>Grant: <strong id="grant-status" role="status">Not issued</strong></p>
+          <div class="actions"><button id="revoke" type="button" disabled>Revoke Grant</button><button id="reseal" type="button" class="secondary" disabled>Reseal Profile</button><button id="enable-grant" type="button" class="secondary" disabled hidden>Enable QA Grant</button></div>
+          <p id="mandate-feedback" class="feedback" role="status"></p>
+        </div>
+        <div id="match-pane" class="pane match-pane">
+          <h3>Batch Match-Check</h3>
+          <p id="profile-status" class="profile">DID status: Not sealed</p>
+          <p class="profile">QA credits available: <strong id="qa-balance">0</strong></p>
+          <div id="instant-panel" class="instant-panel" hidden>
+            <h4 id="instant-title" tabindex="-1">Instant QA Match-Check</h4>
+            <p id="instant-code" class="mono"></p>
+            <p id="instant-hint">Seal a synthetic QA profile first. This public code is not a DID or an identity proof.</p>
+            <div class="actions"><button id="instant-seal" type="button" class="secondary" hidden>Go to Seal Profile</button><button id="instant-check" type="button" disabled>Run instant QA check</button></div>
+          </div>
+          <form id="match-form" inert>
+            <label for="peer">Teammate QA DIDs (one per line)</label>
+            <textarea id="peer" placeholder="did:example:teammate" required rows="3" maxlength="1860" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
+            <button type="submit" disabled>Run match check</button>
+          </form>
+          <p id="match-feedback" class="feedback" role="status">One demo credit per completed check.</p>
+          <table id="ranked-table" hidden>
+            <caption>Top QA scores · simulated, not real compatibility</caption>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Synthetic target</th><th scope="col">Score / 100</th></tr></thead>
+            <tbody id="ranked-rows"></tbody>
+          </table>
+          <ul id="skipped-lines" class="feedback" hidden></ul>
+        </div>
+      </div>
+    </section>
+    <section id="card-studio" aria-labelledby="studio-title">
+      <p class="eyebrow">03 / CARD STUDIO</p>
+      <h2 id="studio-title">Find a teammate</h2>
+      <p class="lede">Make a public T3-Verified Builder preview for X or Telegram. The card is not a Terminal 3 attestation. The link contains the fields below and a generated code; don’t include private information.</p>
+      <div class="desk studio">
+        <form id="card-form" class="pane" inert>
+          <label for="team">Team or project</label><input id="team" name="team" required maxlength="28" placeholder="TeamSeal">
+          <label for="role">Open role</label><input id="role" name="role" required maxlength="35" placeholder="Rust / WASM engineer">
+          <label for="skills">Key skills</label><input id="skills" name="skills" required maxlength="50" placeholder="Contract testing, TypeScript">
+          <button type="submit">Generate card</button>
+          <p id="card-feedback" class="feedback" role="status"></p>
+        </form>
+        <div>
+          <p id="empty-card" class="empty-card">Your generated card will appear here.</p>
+          <article id="card-preview" class="teammate-card" aria-label="Generated card" hidden></article>
+          <div id="share-controls" hidden>
+            <label for="share-url">Card link</label><input id="share-url" readonly>
+            <label for="instant-url">Instant QA link</label><input id="instant-url" readonly>
+            <div class="actions">
+              <button id="copy-link" class="secondary" type="button">Copy link</button>
+              <button id="download-card" class="secondary" type="button">Download PNG</button>
+              <a id="x-link" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Compose on X</a>
+              <a id="telegram-link" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Share on Telegram</a>
+            </div>
+            <p id="share-note" class="feedback" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="shared-page" class="wrap" hidden>
+    <article id="shared-card" class="teammate-card" aria-label="Public teammate card"></article>
+    <p id="shared-feedback" role="status"></p>
+    <a href="./">Open the TeamSeal workbench</a>
+  </main>
+  <footer class="wrap">TeamSeal / Terminal 3 Build+Scale · <a href="https://x.com/terminal3io">@terminal3io</a> · <a href="https://t.me/terminal3developer">@terminal3developer</a></footer>
+</body>
+</html>

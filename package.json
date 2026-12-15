@@ -1,0 +1,1 @@
+{"name":"teamseal-t3","private":true,"workspaces":["packages/sdk-client"],"scripts":{"build":"npm run build -w @teamseal/sdk-client","test":"npm test -w @teamseal/sdk-client"}}
