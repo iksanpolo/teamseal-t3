@@ -29,7 +29,12 @@
           <button id="connect-live" type="button" disabled>Connect Wallet (MetaMask / EIP-1193)</button>
           <p id="wallet-status" class="feedback" role="status">Not connected.</p>
           <p><a href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer">Install MetaMask</a> · <a id="cli-fallback" href="#live-cli">Use the CLI instead</a></p>
-          <details id="live-cli"><summary>TeamSeal CLI fallback</summary><p>Build a local checkout with <code>npm ci &amp;&amp; npm run build</code> from the repository root. Follow <code>packages/sdk-client/README.md</code> for member authentication and a private profile file. Then run <code>node packages/sdk-client/dist/src/cli.js live reseal /private/profile.json</code>. Never paste keys into this site.</p></details>
+          <details id="live-cli"><summary>TeamSeal CLI fallback</summary><p>Terminal 3 testnet currently restricts cross-origin browser requests (CORS) from third-party hosts. Use the local CLI with your own T3N key to seal on contract <code>#1303</code> immediately — never paste keys into this site.</p><pre id="cli-commands" class="mono"><code>git clone https://github.com/iksanpolo/teamseal-t3.git
+cd teamseal-t3 &amp;&amp; npm ci &amp;&amp; npm run build
+export TEAMSEAL_CONTRACT_ID="z:dc439d3565dbc4d830f224afd9886d20688493f0:teamseal"
+export TEAMSEAL_CONTRACT_VERSION="0.1.0"
+export T3N_API_KEY="&lt;your-t3n-sandbox-key&gt;"
+node packages/sdk-client/dist/src/cli.js live seal /private/profile.json</code></pre><div class="actions"><button id="copy-cli" type="button" class="secondary">Copy CLI commands</button><a class="button secondary" href="https://github.com/iksanpolo/teamseal-t3#live-testnet-setup-not-deployed-by-this-scaffold" target="_blank" rel="noopener noreferrer">Full CLI guide</a></div><p id="cli-copy-status" class="feedback" role="status"></p></details>
         </div>
         <form id="live-seal-form" class="pane" inert autocomplete="off">
           <h3>3. Seal Profile Live</h3>

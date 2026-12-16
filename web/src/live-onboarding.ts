@@ -20,7 +20,22 @@ export function startLiveOnboarding() {
   const telegram = element<HTMLAnchorElement>('onboarding-telegram');
   telegram.href = telegramInvite(checkUrl(location.href, createBuilderCode())).href;
   telegram.hidden = false;
-  element<HTMLAnchorElement>('cli-fallback').addEventListener('click', () => { element<HTMLDetailsElement>('live-cli').open = true; });
+  const cliDetails = element<HTMLDetailsElement>('live-cli');
+  const openCliFallback = () => { cliDetails.open = true; };
+  element<HTMLAnchorElement>('cli-fallback').addEventListener('click', openCliFallback);
+  const copyCli = document.getElementById('copy-cli') as HTMLButtonElement | null;
+  const cliCommands = document.getElementById('cli-commands');
+  const cliCopyStatus = document.getElementById('cli-copy-status');
+  copyCli?.addEventListener('click', async () => {
+    const text = cliCommands?.textContent?.trim() ?? '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (cliCopyStatus) cliCopyStatus.textContent = 'Copied CLI commands.';
+    } catch {
+      if (cliCopyStatus) cliCopyStatus.textContent = 'Clipboard unavailable. Select and copy the commands above.';
+    }
+  });
 
   function render() {
     connect.disabled = !ready || busy;
@@ -50,7 +65,8 @@ export function startLiveOnboarding() {
     if (busy) return;
     const provider = connectedWallet();
     if (typeof provider?.request !== 'function') {
-      status.textContent = 'No wallet found. Install MetaMask, open this page in your wallet browser, or use the CLI.';
+      status.textContent = 'No wallet found. Install MetaMask, open this page in your wallet browser, or use the CLI fallback opened below.';
+      openCliFallback();
       return;
     }
     const current = ++attempt;
@@ -79,7 +95,10 @@ export function startLiveOnboarding() {
     } catch (error) {
       if (isCurrent()) {
         const rejected = !!error && typeof error === 'object' && 'code' in error && error.code === 4001;
-        status.textContent = rejected ? 'Wallet access was declined. You can try again.' : 'Could not establish a Terminal 3 testnet session. Check wallet support and testnet access, or use the CLI.';
+        status.textContent = rejected
+          ? 'Wallet access was declined. You can try again.'
+          : 'Could not establish a Terminal 3 testnet session (browser CORS or network blocked). Use the CLI fallback opened below.';
+        if (!rejected) openCliFallback();
       }
     } finally {
       busy = false;

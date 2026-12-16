@@ -106,6 +106,8 @@ test('real SDK and WASM load on demand and fail closed when the testnet request 
   expect(response.ok()).toBe(true);
   expect(response.headers()['content-type']).toContain('application/wasm');
   await expect(page.locator('#wallet-status')).toContainText('Could not establish a Terminal 3 testnet session', { timeout: 20000 });
+  await expect(page.locator('#live-cli')).toHaveAttribute('open', '');
+  await expect(page.locator('#cli-commands')).toContainText(contractId);
   await expect(page.locator('#live-seal-form')).toHaveAttribute('inert', '');
   expect(await page.evaluate(() => window.walletTrace)).not.toContain('personal_sign');
 });
