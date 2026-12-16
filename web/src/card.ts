@@ -46,6 +46,12 @@ export function readCheckCode(hash: string): string | null {
   return hash.startsWith('#check=') ? requireCode(hash.slice(7)) : null;
 }
 
+export function telegramInvite(target: URL, text = 'Try your DID with TeamSeal on the Terminal 3 testnet. Join @terminal3developer.') {
+  const telegram = new URL('https://t.me/share/url');
+  telegram.search = new URLSearchParams({ text, url: target.href }).toString();
+  return telegram;
+}
+
 export function readCard(hash: string): Card | null {
   if (!hash.startsWith('#card=')) return null;
   if (hash.length > 1500) throw new Error('This card link is too long.');

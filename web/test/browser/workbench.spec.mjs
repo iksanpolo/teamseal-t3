@@ -69,6 +69,14 @@ test('card permalink renders in a fresh context and composers target the right t
     await receiver.goto(`http://127.0.0.1:4173/${card.hash}`);
     await expect(receiver.getByRole('heading', { name: 'Looking for Teammate' })).toBeVisible();
     await expect(receiver.getByText('Rust engineer')).toBeVisible();
+    const cardView = receiver.getByRole('article', { name: 'Public teammate card' });
+    const invite = new URL(await cardView.getByRole('link', { name: 'Share to Telegram' }).getAttribute('href'));
+    const target = new URL(invite.searchParams.get('url'));
+    expect(`${target.origin}${target.pathname}`).toBe(new URL('/', receiver.url()).href);
+    expect(target.hash).toMatch(/^#check=ts-[0-9a-f]{24}$/);
+    expect(invite.searchParams.get('text')).toContain('Try your DID');
+    await expect(cardView.getByRole('link', { name: '@terminal3developer' })).toHaveAttribute('href', 'https://t.me/terminal3developer');
+    await expect(cardView.getByRole('link', { name: '@terminal3io' })).toHaveAttribute('href', 'https://x.com/terminal3io');
     await expect(receiver.getByRole('heading', { name: 'Public Traction Dashboard' })).toBeHidden();
   } finally { await receiver.close(); }
 });

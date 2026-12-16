@@ -11,9 +11,48 @@
 <body>
   <header class="top wrap">
     <a class="wordmark" href="./"><span aria-hidden="true">◈</span> TeamSeal</a>
-    <nav id="nav" aria-label="Workbench"><a href="#traction">Traction</a><a href="#workbench">Workbench</a><a href="#card-studio">Share card</a></nav>
+    <nav id="nav" aria-label="Workbench"><a href="#live-onboarding">Live onboarding</a><a href="#traction">Traction</a><a href="#workbench">QA</a><a href="#card-studio">Share card</a></nav>
   </header>
   <main id="workbench-page" class="wrap">
+    <section id="live-onboarding" aria-labelledby="onboarding-title">
+      <p class="eyebrow">TERMINAL 3 SANDBOX / NOT QA</p>
+      <h2 id="onboarding-title" tabindex="-1">Live Testnet Onboarding (Real DID)</h2>
+      <p class="lede">Use your own wallet. This writes to Terminal 3 testnet, not mainnet or the QA workbench. It does not increment public match-check traction.</p>
+      <p class="mono" id="onboarding-contract">TeamSeal #1303 · v0.1.0</p>
+      <noscript><p>Wallet onboarding needs JavaScript. The seal form cannot submit without it.</p></noscript>
+      <div class="desk">
+        <div class="pane">
+          <h3>1. Claim free test credits</h3>
+          <p><a href="https://terminal3.io/products/agent-developer-kit" target="_blank" rel="noopener noreferrer">Terminal 3 developer kit and Sandbox credits guide</a></p>
+          <h3>2. Connect your wallet</h3>
+          <p>Approve the Terminal 3 login challenge in your wallet. TeamSeal never asks for a recovery phrase or private key.</p>
+          <button id="connect-live" type="button" disabled>Connect Wallet (MetaMask / EIP-1193)</button>
+          <p id="wallet-status" class="feedback" role="status">Not connected.</p>
+          <p><a href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer">Install MetaMask</a> · <a id="cli-fallback" href="#live-cli">Use the CLI instead</a></p>
+          <details id="live-cli"><summary>TeamSeal CLI fallback</summary><p>Build a local checkout with <code>npm ci &amp;&amp; npm run build</code> from the repository root. Follow <code>packages/sdk-client/README.md</code> for member authentication and a private profile file. Then run <code>node packages/sdk-client/dist/src/cli.js live reseal /private/profile.json</code>. Never paste keys into this site.</p></details>
+        </div>
+        <form id="live-seal-form" class="pane" inert autocomplete="off">
+          <h3>3. Seal Profile Live</h3>
+          <fieldset id="live-seal-fields" disabled>
+            <legend>Testnet profile</legend>
+            <label for="live-role">Live role</label><input id="live-role" required maxlength="96">
+            <label for="live-skills">Live skills (comma-separated)</label><input id="live-skills" required maxlength="2080">
+            <label for="live-offset">UTC offset in minutes (e.g. 420 for WIB)</label><input id="live-offset" required type="number" min="-720" max="840" step="1">
+            <label for="live-languages">Live languages (comma-separated)</label><input id="live-languages" required maxlength="1040">
+            <label for="live-contact">Contact for mutual reveal</label><input id="live-contact" required maxlength="512" autocomplete="off" spellcheck="false">
+            <p class="feedback">Use a test contact you control. This value is sent to the testnet contract, not to the dashboard or card. It can be disclosed via mutual consent.</p>
+            <label class="consent"><input id="live-consent" type="checkbox" required> I confirm this write to Terminal 3 testnet.</label>
+            <button type="submit">Seal Profile Live</button>
+          </fieldset>
+        </form>
+      </div>
+      <p id="live-seal-status" class="feedback" role="status"></p>
+      <div class="actions" aria-label="Terminal 3 community">
+        <a id="onboarding-telegram" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Share to Telegram</a>
+        <a class="button secondary" href="https://t.me/terminal3developer" target="_blank" rel="noopener noreferrer">Telegram @terminal3developer</a>
+        <a class="button secondary" href="https://x.com/terminal3io" target="_blank" rel="noopener noreferrer">X @terminal3io</a>
+      </div>
+    </section>
     <section id="traction" aria-labelledby="traction-title">
       <p class="eyebrow">01 / OPEN METRICS · TERMINAL 3</p>
       <h1 id="traction-title">Public Traction Dashboard</h1>
@@ -59,6 +98,7 @@
             <h4 id="instant-title" tabindex="-1">Instant QA Match-Check</h4>
             <p id="instant-code" class="mono"></p>
             <p id="instant-hint">Seal a synthetic QA profile first. This public code is not a DID or an identity proof.</p>
+            <p><a href="#live-onboarding">Use your own DID in Live Testnet Onboarding</a></p>
             <div class="actions"><button id="instant-seal" type="button" class="secondary" hidden>Go to Seal Profile</button><button id="instant-check" type="button" disabled>Run instant QA check</button></div>
           </div>
           <form id="match-form" inert>

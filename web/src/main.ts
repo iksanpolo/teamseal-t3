@@ -1,9 +1,10 @@
 import './styles.css';
 import { createQaClient, type BatchResult } from './qa.ts';
 import { parseLiveSnapshot, type LiveSnapshot } from './traction.ts';
-import { cardUrl, checkUrl, createBuilderCode, makeCard, readCard, readCheckCode, shareLinks, type Card } from './card.ts';
+import { cardUrl, checkUrl, createBuilderCode, makeCard, readCard, readCheckCode, shareLinks, telegramInvite, type Card } from './card.ts';
 import { downloadCard } from './card-image.ts';
 import { downloadProof, liveProof, qaProof } from './proof.ts';
+import { startLiveOnboarding } from './live-onboarding.ts';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const text = (id: string, value: string | number) => { byId(id).textContent = String(value); };
@@ -187,7 +188,23 @@ function renderCard(container: HTMLElement, card: Card, heading: 'h1' | 'h2') {
     link.className = 'card-check';
     link.href = checkUrl(location.href, card.code).href;
     link.textContent = 'Open instant QA check';
-    container.append(line('p', 'T3-Verified Builder · QA preview (not verified)', 'card-badge'), link);
+    const actions = document.createElement('div');
+    actions.className = 'actions card-community';
+    actions.append(link);
+    for (const [label, href] of [
+      ['Share to Telegram', telegramInvite(new URL(link.href)).href],
+      ['@terminal3developer', 'https://t.me/terminal3developer'],
+      ['@terminal3io', 'https://x.com/terminal3io'],
+    ]) {
+      const external = document.createElement('a');
+      external.className = 'card-check';
+      external.href = href;
+      external.textContent = label;
+      external.target = '_blank';
+      external.rel = 'noopener noreferrer';
+      actions.append(external);
+    }
+    container.append(line('p', 'T3-Verified Builder · QA preview (not verified)', 'card-badge'), actions);
   }
 }
 cardForm.addEventListener('input', () => {
@@ -287,4 +304,5 @@ function showRoute() {
   }
 }
 window.addEventListener('hashchange', showRoute);
+startLiveOnboarding();
 showRoute();

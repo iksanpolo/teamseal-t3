@@ -45,6 +45,11 @@ small { color: var(--muted); display: block; margin-top: .35rem; }
 label { display: block; font-weight: 700; margin: .65rem 0 .2rem; }
 input, textarea { width: 100%; min-height: 44px; padding: .55rem .65rem; border: 1px solid #748579; border-radius: .2rem; color: var(--ink); background: var(--panel); font: inherit; }
 textarea { resize: vertical; }
+#live-seal-fields { min-width: 0; border: 0; margin: .5rem 0 0; padding: 0; }
+#live-seal-fields legend { padding: 0; color: var(--muted); }
+.consent { display: flex; align-items: center; gap: .6rem; }
+.consent input { width: 1.2rem; min-height: 1.2rem; flex: none; }
+#live-cli code { overflow-wrap: anywhere; }
 .match-pane { grid-column: 1 / -1; min-width: 0; }
 .scope { border: 1px solid var(--line); }
 .scope > div:first-child { border-inline-start: 0; }
