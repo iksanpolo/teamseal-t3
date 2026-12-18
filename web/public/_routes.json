@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/trust-manifest", "/status", "/api/rpc"],
+  "exclude": []
+}

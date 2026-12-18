@@ -40,3 +40,12 @@ Generate a T3-Verified Builder QA preview, copy its permalink, or download a 120
 ## Jury export
 
 Live and QA downloads separately identify their modes and use the `teamseal.jury-proof.v1` schema. Each contains the UTC capture time from its snapshot and the UTC export time. The live button is enabled only after a valid live response; refreshing clears the stored snapshot immediately, so failed refreshes cannot export stale evidence. The QA download says `demo-not-grant-traction` and uses demo credits. A live file is an unsigned copy of validated public aggregates from the configured source, not a proof of data provenance or billing on its own.
+
+### Wallet onboarding on Cloudflare Pages
+
+Use a Git-connected Pages project with root directory `web`, build command
+`npm ci && npm run build`, and output directory `dist`. Set the build variable
+`VITE_TEAMSEAL_TESTNET_SAME_ORIGIN=true`. The Pages Function forwards only the
+Terminal 3 testnet manifest, status, and session RPC routes. The browser still
+verifies the Terminal 3 trust manifest and signs with the visitor's wallet.
+Keep this variable unset on static GitHub Pages.

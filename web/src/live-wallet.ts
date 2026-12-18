@@ -5,7 +5,10 @@ export type LiveSession = { redactedDid: string; seal(profile: LiveProfile): Pro
 export async function openWalletSession(provider: WalletProvider, account: string, contract: Contract, isCurrent: () => boolean): Promise<LiveSession> {
   const sdk = await import('@terminal3/t3n-sdk');
   const quiet = { debug() {}, info() {}, warn() {}, error() {} };
-  const baseUrl = 'https://cn-api.sg.testnet.t3n.terminal3.io';
+  const sameOrigin = import.meta.env.VITE_TEAMSEAL_TESTNET_SAME_ORIGIN === 'true';
+  const baseUrl = sameOrigin
+    ? location.origin
+    : 'https://cn-api.sg.testnet.t3n.terminal3.io';
   const wasmComponent = await sdk.loadWasmComponent({ logger: quiet });
   async function requireCurrentAccount() {
     if (!isCurrent() || walletAccount(await provider.request({ method: 'eth_accounts' })) !== account || !isCurrent()) throw new Error('Wallet account changed.');
@@ -20,9 +23,11 @@ export async function openWalletSession(provider: WalletProvider, account: strin
     } },
   });
   await requireCurrentAccount();
-  await client.handshake();
+  const handshake = await client.handshake();
   await requireCurrentAccount();
-  const identity = await client.authenticate(sdk.createEthAuthInput(account));
+  const identity = sameOrigin && handshake.authenticated && handshake.did
+    ? handshake.did
+    : await client.authenticate(sdk.createEthAuthInput(account));
   await requireCurrentAccount();
   const redactedDid = redactDid(identity.value);
   return {
